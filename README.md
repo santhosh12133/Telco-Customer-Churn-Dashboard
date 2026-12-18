@@ -1,112 +1,26 @@
-# Telco Customer Churn Dashboard
+# Telco customer churn dashboard
 
-An interactive churn analysis project built with Python and Power BI to help understand **which telecom customers are likely to churn** and what factors are associated with churn behavior.
+Explore how customer counts, churn, billing and service use vary across telecom customers. The Power BI report has two pages. You can view the screenshots below without installing Power BI Desktop.
 
-## Project Overview
+[Power BI report](Telco_Churn_Dashboard.pbix) · [Python data preparation](clean_data.py) · [Tests](test_clean_data.py) · [Source dataset on Kaggle](https://www.kaggle.com/blastchar/telco-customer-churn)
 
-Customer churn prediction helps telecom businesses reduce revenue loss by identifying at-risk customers early.  
-This repository contains:
+## Report preview
 
-- Data cleaning and preprocessing code in Python
-- A cleaned churn dataset
-- Dashboard screenshots for visual insights
+![Customer counts, monthly charges and account characteristics in Power BI](screenshots/customer-overview.png)
 
-## Repository Contents
+[View the service analysis screenshot](screenshots/service-analysis.png)
 
-- `PYTHON CODE FOR CLEAN DATA.txt` — Python workflow for data cleaning, preprocessing, balancing, and model training
-- `cleaned_churn_data.csv` — Processed dataset used for reporting/dashboarding
-- `Screenshot (24).png` and `Screenshot (25).png` — Dashboard visuals
-- `README.md` — Project documentation (this file)
+The first page groups customers by churn and account attributes. The second explores service subscriptions and monthly charges. Some visuals sum category codes. Those totals should not be interpreted as revenue or churn rates.
 
-## Dataset
+## Reproduce a churn summary
 
-The project is based on the Telco customer churn dataset (CSV format), with fields typically including:
-
-- Customer demographic details
-- Subscription/service information
-- Billing information (e.g., `MonthlyCharges`, `TotalCharges`)
-- Churn label (`Churn`)
-
-## What the Python Pipeline Does
-
-The script performs the following key steps:
-
-1. Imports required libraries (`pandas`, `numpy`, `seaborn`, `sklearn`, `imblearn`)
-2. Loads churn data from CSV
-3. Converts `TotalCharges` to numeric and handles missing values with median imputation
-4. Encodes categorical columns using `LabelEncoder`
-5. Splits data into train/test sets
-6. Applies **SMOTE** to balance churn classes in training data
-7. Trains a **RandomForestClassifier**
-8. Evaluates performance using:
-   - Accuracy
-   - ROC-AUC
-   - Confusion matrix heatmap
-9. Exports cleaned dataset to CSV
-
-## Dashboard
-
-Dashboard screenshots are included to present churn trends and key metrics:
-
-- `Screenshot (24).png`
-- `Screenshot (25).png`
-
-If you are using Power BI/Tableau, load `cleaned_churn_data.csv` and recreate or extend visualizations such as:
-
-- Churn distribution
-- Monthly charges vs churn
-- Contract type/service usage impact
-- Segment-wise churn comparison
-
-## Tech Stack
-
-- **Python**
-- **Pandas, NumPy**
-- **Seaborn, Matplotlib**
-- **Scikit-learn**
-- **Imbalanced-learn (SMOTE)**
-- **Power BI** (dashboarding)
-
-## How to Run
-
-### 1) Clone the repository
+Download the original Telco Customer Churn CSV from the source above. With Python 3.10 or later, run the commands below from the repository root. No additional packages are required.
 
 ```bash
-git clone https://github.com/santhosh12133/Telco-Customer-Churn-Dashboard.git
-cd Telco-Customer-Churn-Dashboard
+python -m unittest -v
+python clean_data.py WA_Fn-UseC_-Telco-Customer-Churn.csv
 ```
 
-### 2) Install dependencies
+The script checks identifiers and labels, fills blank total charges with the median and writes `cleaned_churn_data.csv`. It reports the number of customers who left divided by the number of customers in each contract group. Use `--output` to choose another destination.
 
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn
-```
-
-### 3) Update file paths in script
-
-The current script uses local absolute Windows paths. Replace them with paths in your local environment before running.
-
-### 4) Run the Python script
-
-You can run the code from `PYTHON CODE FOR CLEAN DATA.txt` after renaming it to `clean_data.py` (recommended), or copy the content into a Python file and execute.
-
-## Suggested Improvements
-
-- Rename `PYTHON CODE FOR CLEAN DATA.txt` to `clean_data.py`
-- Use **relative paths** instead of absolute local paths
-- Add a `requirements.txt`
-- Add the original raw dataset file name and source link in the repository
-- Include the Power BI dashboard file (`.pbix`) for reproducibility
-
-## Results Snapshot
-
-Model metrics (Accuracy and ROC-AUC) are printed by the script at runtime.  
-Confusion matrix heatmap is plotted using Seaborn.
-
-## Contributing
-
-Contributions are welcome. Feel free to open an issue or submit a pull request for improvements.
-
-## License
-
-No license file is currently included. Consider adding a `LICENSE` (e.g., MIT) for open-source usage clarity.
+This script keeps the original category labels. It is a separate, reproducible analysis. The saved report uses encoded categories and may require different transformations to refresh. The original CSV and model training code are absent from this repository. The [original notes](notes/) describe earlier work. Their model scores have not been reproduced here.
